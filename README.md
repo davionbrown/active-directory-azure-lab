@@ -1,2 +1,133 @@
-# active-directory-azure-lab
-Hands-on deployment and administration of Active Directory in Microsoft Azure, including Windows Server 2022, domain configuration, DNS, PowerShell user automation, and Windows 11 domain authentication.
+
+# Active Directory Deployment and Administration in Microsoft Azure
+
+## Project Overview
+
+In this project, I built and configured an Active Directory environment in Microsoft Azure using Windows Server 2022 and Windows 11 Pro.
+
+I deployed two virtual machines on the same Azure virtual network, configured private networking and DNS, and promoted a Windows Server virtual machine to a Domain Controller.
+
+I then created a new Active Directory forest, organized users and computers into Organizational Units (OUs), configured domain administrator privileges, and joined a Windows 11 workstation to the domain.
+
+Finally, I used PowerShell to create 10 employee accounts, configured Remote Desktop permissions, and successfully authenticated to the domain-joined workstation using a standard employee account.
+
+## Technologies Used
+
+- Microsoft Azure
+- Windows Server 2022
+- Windows 11 Pro
+- Active Directory Domain Services (AD DS)
+- Active Directory Users and Computers (ADUC)
+- DNS
+- PowerShell
+- Remote Desktop Protocol (RDP)
+
+## Lab Environment
+
+| Component | Configuration |
+|---|---|
+| Resource Group | Active-Directory-Lab |
+| Azure Region | East US 2 |
+| Virtual Network | AD-Lab-VNet |
+| Address Space | 10.0.0.0/16 |
+| Subnet | 10.0.0.0/24 |
+| Domain Controller | DC-1 |
+| DC-1 Operating System | Windows Server 2022 |
+| DC-1 Private IP | 10.0.0.4 |
+| Client Workstation | Client-1 |
+| Client Operating System | Windows 11 Pro |
+| Client-1 Private IP | 10.0.0.5 |
+| Active Directory Domain | mydomain.com |
+
+---
+
+## 1. Configure Azure Infrastructure
+
+### 1.1 Create the Resource Group
+
+1. Opened the Microsoft Azure Portal and navigated to **Resource groups**.
+2. Selected **Create** and entered `Active-Directory-Lab` as the resource group name.
+3. Selected **East US 2** as the region.
+4. Reviewed the configuration and created the resource group.
+
+![Azure Resource Group](images/01-resource-group.png)
+
+### 1.2 Create the Virtual Network and Subnet
+
+1. Navigated to **Virtual networks** in the Azure Portal.
+2. Created a virtual network named `AD-Lab-VNet` in the `Active-Directory-Lab` resource group.
+3. Configured the address space as `10.0.0.0/16`.
+4. Created the `default` subnet using `10.0.0.0/24`.
+5. Reviewed the settings and deployed the virtual network.
+
+![Virtual Network and Subnet](images/02-virtual-network-and-subnet.png)
+
+### 1.3 Deploy DC-1 (Windows Server 2022)
+
+1. Navigated to **Virtual machines → Create**.
+2. Selected the `Active-Directory-Lab` resource group.
+3. Named the virtual machine `DC-1`.
+4. Selected **Windows Server 2022 Datacenter: Azure Edition**.
+5. Chose the `Standard_B2ms` size (2 vCPUs, 8 GiB RAM).
+6. Connected the VM to `AD-Lab-VNet` and its `default` subnet.
+7. Completed deployment and verified the VM was running.
+
+![DC-1 Virtual Machine](images/03-dc1-vm.png)
+
+### 1.4 Configure DC-1's Static Private IP Address
+
+1. Opened **DC-1 → Networking** and selected the network interface.
+2. Navigated to **IP configurations → ipconfig1**.
+3. Changed the private IP allocation to **Static**.
+4. Retained the private IP address `10.0.0.4`.
+5. Saved the configuration.
+
+![DC-1 Static Private IP](images/04-dc1-static-private-ip.png)
+
+### 1.5 Deploy Client-1 (Windows 11 Pro)
+
+1. Created another Azure virtual machine named `Client-1`.
+2. Selected **Windows 11 Pro** as the operating system.
+3. Chose the `Standard_B2ms` size (2 vCPUs, 8 GiB RAM).
+4. Placed Client-1 in the same virtual network and subnet as DC-1.
+5. Completed deployment and verified its private IP address was `10.0.0.5`.
+
+![Client-1 Virtual Machine](images/05-client1-vm.png)
+
+### 1.6 Configure Client-1 DNS
+
+1. Opened Client-1's network interface in the Azure Portal.
+2. Navigated to **DNS servers**.
+3. Changed the DNS configuration to **Custom**.
+4. Entered DC-1's private IP address: `10.0.0.4`.
+5. Saved the settings and restarted Client-1.
+
+![Client-1 DNS Configuration](images/06-client1-dns-config.png)
+
+### 1.7 Verify IP Configuration
+
+1. Connected to Client-1 using Remote Desktop.
+2. Opened Command Prompt.
+3. Executed:
+
+   ```cmd
+   ipconfig /all
+   ```
+
+4. Verified that the DNS server was configured as `10.0.0.4`.
+
+![IP Configuration Verification](images/07-client-ip-config-verification.png)
+
+### 1.8 Test Connectivity Between Client-1 and DC-1
+
+1. Opened Command Prompt on Client-1.
+2. Executed:
+
+   ```cmd
+   ping 10.0.0.4
+   ```
+
+3. Confirmed successful replies from DC-1.
+
+![Client-1 Ping DC-1](images/08-client-ping-dc1.png)
+

@@ -248,3 +248,61 @@ Moving Client-1 into a dedicated OU provides a logical structure for managing do
 ![Client-1 in Active Directory](images/15-client1-active-directory.png)
 
 
+---
+
+## 4. Remote Desktop Access, PowerShell Automation, and User Authentication
+
+### 4.1 Configure Remote Desktop Access for Domain Users
+
+1. Connected to Client-1 using Remote Desktop and signed in as `MYDOMAIN\jane_admin`.
+2. Opened **Settings → System → Remote Desktop**.
+3. Verified that Remote Desktop was enabled.
+4. Selected **Remote Desktop users**.
+5. Clicked **Add** and entered `MYDOMAIN\Domain Users`.
+6. Selected **Check Names** to verify the security group.
+7. Added the group and confirmed it appeared in the authorized Remote Desktop Users list.
+
+This allowed standard domain users to connect remotely to Client-1 without granting them local administrator privileges.
+
+For this isolated lab, I granted RDP access to Domain Users. In a production environment, access should be restricted to a dedicated group of authorized users.
+
+![Domain Users Remote Desktop Access](images/16-domain-users-rdp-access.png)
+
+### 4.2 Automate Employee Account Creation with PowerShell
+
+1. Connected to DC-1 and signed in as `MYDOMAIN\jane_admin`.
+2. Opened **Windows PowerShell ISE as Administrator**.
+3. Created a PowerShell script to automate the creation of Active Directory employee accounts.
+4. Imported the Active Directory PowerShell module using `Import-Module ActiveDirectory`.
+5. Configured the script to create 10 test accounts in the `_EMPLOYEES` Organizational Unit.
+6. Used randomly generated first and last names to construct unique usernames.
+7. Configured account passwords and enabled each account.
+8. Executed the script to create the accounts.
+9. Opened **Active Directory Users and Computers** and selected `_EMPLOYEES`.
+10. Verified that all 10 employee accounts appeared in the correct OU.
+
+The script used `New-ADUser` to create accounts and assigned the required account properties, including usernames, display names, passwords, and organizational unit placement.
+
+![PowerShell Created Active Directory Users](images/17-powershell-created-ad-users.png)
+
+### 4.3 Verify Standard Domain User Authentication
+
+1. Opened Remote Desktop Connection from the local computer.
+2. Connected to Client-1 using a newly created standard domain account.
+3. Signed in with the username `MYDOMAIN\fefana.nawy` and the assigned password.
+4. Successfully accessed the Windows 11 desktop.
+5. Opened Command Prompt and executed:
+
+   ```cmd
+   whoami
+   ```
+
+6. Confirmed that Windows returned:
+
+   ```text
+   mydomain\fefana.nawy
+   ```
+
+This verified that the newly created Active Directory account could successfully authenticate and establish a Remote Desktop session on Client-1.
+
+![Standard Domain User Login Verification](images/18-standard-domain-user-login.png)

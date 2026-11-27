@@ -131,3 +131,57 @@ Finally, I used PowerShell to create 10 employee accounts, configured Remote Des
 
 ![Client-1 Ping DC-1](images/08-client-ping-dc1.png)
 
+
+---
+
+## 2. Install Active Directory Domain Services and Configure DC-1
+
+### 2.1 Install Active Directory Domain Services (AD DS)
+
+1. Connected to DC-1 using Remote Desktop.
+2. Opened **Server Manager** and selected **Manage → Add Roles and Features**.
+3. Chose **Role-based or feature-based installation**.
+4. Selected DC-1 from the server pool.
+5. Under **Server Roles**, selected **Active Directory Domain Services**.
+6. Accepted the additional required features.
+7. Continued through the installation wizard and installed the AD DS role.
+
+![AD DS Role Installation](images/09-adds-role-install.png)
+
+### 2.2 Promote DC-1 to a Domain Controller
+
+1. In Server Manager, clicked the notification flag and selected **Promote this server to a domain controller**.
+2. Selected **Add a new forest**.
+3. Entered `mydomain.com` as the root domain name.
+4. Configured the following domain controller options:
+   - Forest functional level: Windows Server 2016
+   - Domain functional level: Windows Server 2016
+   - DNS Server: Enabled
+   - Global Catalog: Enabled
+   - Read-only Domain Controller: Disabled
+5. Configured a Directory Services Restore Mode (DSRM) password.
+6. Left DNS delegation disabled because this was a new isolated Active Directory environment.
+7. Confirmed the NetBIOS domain name was `MYDOMAIN`.
+8. Kept the default database, log, and SYSVOL paths.
+9. Reviewed the configuration, completed the prerequisites check, and installed the domain controller.
+10. Allowed DC-1 to restart after promotion.
+
+![Domain Controller Promotion](images/10-domain-controller-promotion.png)
+
+### 2.3 Verify the Active Directory Domain
+
+1. Reconnected to DC-1 after the restart using domain administrator credentials.
+2. Opened **Server Manager → Tools → Active Directory Users and Computers**.
+3. Expanded the newly created `mydomain.com` domain.
+4. Verified that the default Active Directory containers were present, including:
+   - Builtin
+   - Computers
+   - Domain Controllers
+   - ForeignSecurityPrincipals
+   - Managed Service Accounts
+   - Users
+
+This confirmed that the domain was accessible through Active Directory Users and Computers.
+
+![Active Directory Domain Verification](images/11-active-directory-domain.png)
+

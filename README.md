@@ -185,3 +185,66 @@ This confirmed that the domain was accessible through Active Directory Users and
 
 ![Active Directory Domain Verification](images/11-active-directory-domain.png)
 
+
+---
+
+## 3. Active Directory User and Computer Administration
+
+### 3.1 Create Organizational Units (OUs)
+
+1. On DC-1, opened **Server Manager → Tools → Active Directory Users and Computers (ADUC)**.
+2. Expanded the `mydomain.com` domain.
+3. Right-clicked the domain and selected **New → Organizational Unit**.
+4. Created an OU named `_EMPLOYEES`.
+5. Repeated the process to create an OU named `_ADMINS`.
+6. Verified that both organizational units appeared under `mydomain.com`.
+
+These OUs separate standard employee accounts from administrative accounts.
+
+![Active Directory Organizational Units](images/12-active-directory-org-units.png)
+
+### 3.2 Create a Domain Administrator Account
+
+1. In ADUC, opened the `_ADMINS` organizational unit.
+2. Right-clicked the OU and selected **New → User**.
+3. Created a user with the following information:
+   - First name: `Jane`
+   - Last name: `Doe`
+   - User logon name: `jane_admin`
+4. Configured a password and enabled the account.
+5. Opened **Jane Doe → Properties → Member Of**.
+6. Clicked **Add**, entered `Domain Admins`, and selected **Check Names**.
+7. Added Jane Doe to the Domain Admins security group.
+8. Signed in to DC-1 using `MYDOMAIN\jane_admin` to verify successful authentication.
+
+Membership in Domain Admins grants extensive administrative privileges across the domain.
+
+![Domain Administrator Group Membership](images/13-domain-admin-account.png)
+
+### 3.3 Join Client-1 to the Active Directory Domain
+
+1. Connected to Client-1 through Remote Desktop using its original local administrator account.
+2. Opened **System Properties → Computer Name → Change**.
+3. Under **Member of**, selected **Domain**.
+4. Entered `mydomain.com` as the domain name.
+5. When prompted, entered `MYDOMAIN\jane_admin` and the account password.
+6. Received the **Welcome to the mydomain.com domain** confirmation.
+7. Restarted Client-1 to complete the domain join.
+
+![Client-1 Domain Join Confirmation](images/14-client1-domain-join.png)
+
+### 3.4 Verify and Organize Client-1 in Active Directory
+
+1. Returned to DC-1 and opened **Active Directory Users and Computers**.
+2. Expanded `mydomain.com` and selected the **Computers** container.
+3. Verified that `client-1` appeared as a computer object.
+4. Right-clicked `mydomain.com` and created a new Organizational Unit named `_CLIENTS`.
+5. Right-clicked the `client-1` computer object and selected **Move**.
+6. Selected `_CLIENTS` as the destination OU.
+7. Opened `_CLIENTS` and verified that `client-1` appeared inside it.
+
+Moving Client-1 into a dedicated OU provides a logical structure for managing domain-joined workstations.
+
+![Client-1 in Active Directory](images/15-client1-active-directory.png)
+
+

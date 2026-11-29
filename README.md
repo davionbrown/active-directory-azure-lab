@@ -270,20 +270,36 @@ For this isolated lab, I granted RDP access to Domain Users. In a production env
 
 ### 4.2 Automate Employee Account Creation with PowerShell
 
-1. Connected to DC-1 and signed in as `MYDOMAIN\jane_admin`.
+1. Connected to DC-1 using Remote Desktop and signed in as `MYDOMAIN\jane_admin`.
 2. Opened **Windows PowerShell ISE as Administrator**.
 3. Created a PowerShell script to automate the creation of Active Directory employee accounts.
-4. Imported the Active Directory PowerShell module using `Import-Module ActiveDirectory`.
-5. Configured the script to create 10 test accounts in the `_EMPLOYEES` Organizational Unit.
-6. Used randomly generated first and last names to construct unique usernames.
-7. Configured account passwords and enabled each account.
-8. Executed the script to create the accounts.
-9. Opened **Active Directory Users and Computers** and selected `_EMPLOYEES`.
+4. Configured the script to create 10 test accounts within the `_EMPLOYEES` Organizational Unit.
+5. Used randomly generated first and last names to generate usernames.
+6. Used the `New-ADUser` command to configure account properties, assign passwords, and enable the accounts.
+7. Executed the script to create the employee accounts.
+8. Opened **Active Directory Users and Computers (ADUC)**.
+9. Navigated to the `_EMPLOYEES` Organizational Unit.
 10. Verified that all 10 employee accounts appeared in the correct OU.
 
-The script used `New-ADUser` to create accounts and assigned the required account properties, including usernames, display names, passwords, and organizational unit placement.
+The PowerShell script automated a repetitive administrative task that would otherwise require creating each employee account manually.
 
 ![PowerShell Created Active Directory Users](images/17-powershell-created-ad-users.png)
+
+#### PowerShell User Provisioning Script
+
+The script uses several PowerShell concepts to automate account creation:
+
+- **Variables:** Define the password and number of accounts to create.
+- **Functions:** Generate random first and last names.
+- **Loops:** Repeat the user creation process.
+- **New-ADUser:** Create and configure Active Directory user accounts.
+- **Organizational Unit Paths:** Place accounts directly into `_EMPLOYEES`.
+
+**[View PowerShell User Provisioning Script](scripts/create-ad-users.ps1)**
+
+The published script is intended for demonstration in an isolated Active Directory lab. Credentials should not be stored in a public repository.
+
+
 
 ### 4.3 Verify Standard Domain User Authentication
 
